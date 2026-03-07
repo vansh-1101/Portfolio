@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --color-primary: #fd2601;
+  --color-secondary: #f37e1c;
+  --color-accent: #F4791B;
+  --font-anton: 'Anton', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+::selection {
+  background-color: white;
+  color: #fd2601;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-inter);
+  color: white;
+  background: linear-gradient(180deg, #fd2601 0%, #f37e1c 100%);
+}
+
+/* Paint brush stroke mask — rough, organic edges */
+.brush-mask-organic {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 620'%3E%3Cpath d='M120 8 C145 2 175 0 210 5 C240 10 258 4 285 12 C320 22 348 10 380 25 C405 38 425 28 440 52 C458 78 470 65 478 100 C488 138 495 125 498 165 C500 200 492 218 495 255 C498 290 505 310 495 345 C488 375 498 395 482 420 C468 442 478 458 455 478 C435 495 445 510 418 525 C395 538 400 548 370 558 C342 565 348 572 315 575 C285 578 278 582 248 578 C218 575 208 580 180 572 C155 565 142 570 118 558 C95 545 82 552 62 532 C45 515 35 522 22 498 C12 478 5 485 2 458 C0 432 5 418 2 390 C0 362 -5 348 5 318 C12 290 5 272 15 245 C25 218 15 202 28 178 C40 155 32 138 48 118 C62 100 55 85 72 68 C88 52 82 38 100 25 C112 15 105 10 120 8 Z' fill='white'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 620'%3E%3Cpath d='M120 8 C145 2 175 0 210 5 C240 10 258 4 285 12 C320 22 348 10 380 25 C405 38 425 28 440 52 C458 78 470 65 478 100 C488 138 495 125 498 165 C500 200 492 218 495 255 C498 290 505 310 495 345 C488 375 498 395 482 420 C468 442 478 458 455 478 C435 495 445 510 418 525 C395 538 400 548 370 558 C342 565 348 572 315 575 C285 578 278 582 248 578 C218 575 208 580 180 572 C155 565 142 570 118 558 C95 545 82 552 62 532 C45 515 35 522 22 498 C12 478 5 485 2 458 C0 432 5 418 2 390 C0 362 -5 348 5 318 C12 290 5 272 15 245 C25 218 15 202 28 178 C40 155 32 138 48 118 C62 100 55 85 72 68 C88 52 82 38 100 25 C112 15 105 10 120 8 Z' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
