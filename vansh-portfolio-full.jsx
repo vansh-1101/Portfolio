@@ -157,7 +157,7 @@ const GLOBAL_CSS = `
     .hero-3d-wrapper { perspective: 1200px; }
     .hero-3d-inner { transform: none !important; }
     .hero-avatar-layer { filter: none; }
-    .hero-text-layer { transform: none !important; position: static !important; }
+    .hero-text-layer { position: static !important; }
     
     h2, h3, .anton-text { letter-spacing: 0.05em !important; }
   }
@@ -259,27 +259,35 @@ const STATS = [
    HOOKS
 ───────────────────────────────────────────── */
 function useReveal() {
+  const bp = useBreakpoint();
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); } }),
-      { threshold: 0.05 }
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+        }
+      }),
+      { threshold: 0.01, rootMargin: "100px" }
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [bp]);
 }
 
 function useSkillBars() {
+  const bp = useBreakpoint();
   useEffect(() => {
     const bars = document.querySelectorAll(".skill-bar-fill");
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("animated"); }),
-      { threshold: 0.15 }
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add("animated");
+      }),
+      { threshold: 0.01, rootMargin: "100px" }
     );
     bars.forEach((b) => obs.observe(b));
     return () => obs.disconnect();
-  }, []);
+  }, [bp]);
 }
 
 function useBreakpoint() {
