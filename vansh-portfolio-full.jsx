@@ -189,46 +189,50 @@ const SKILLS = [
 
 const PROJECTS = [
   {
-    title: "LawCheck",
+    title: "Maruti Overseas",
+    year: "2026",
+    desc: "A comprehensive digital gateway for students aspiring to study abroad. Provides essential resources, tools, and professional consultation services to simplify international education.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Consultation"],
+    img: "/maruti_overseas.png",
+    link: "https://marutioverseasconsultancy.netlify.app/",
+    featured: true
+  },
+  {
+    title: "Dhimahi CRM",
+    year: "2026",
+    desc: "A full-stack Customer Relationship Management (CRM) application tailored for financial hubs. Built with Supabase integration for seamless client data and portfolio management.",
+    tags: ["React", "Supabase", "CRM", "Finance"],
+    img: "/dhimahi_crm.png",
+    link: "https://dhimahi-crm.netlify.app/",
+    featured: false
+  },
+  {
+    title: "VMAX Men's Clothing",
+    year: "2026",
+    desc: "A premium tailor shop website showcasing bespoke men's tailoring services. Features a modern service display and interactive map integration.",
+    tags: ["HTML", "Tailwind CSS", "JavaScript", "E-commerce"],
+    img: "/vmax_clothing.png",
+    link: "https://vmax-mens-clothing.netlify.app/",
+    featured: false
+  },
+  {
+    title: "Law Check",
     year: "2025",
-    type: "Full-Stack · AI",
-    tags: ["React", "TypeScript", "Express", "MongoDB", "AI"],
-    desc: "AI-powered legal information platform helping users explore Indian laws and the Constitution. Features a smart Q&A chat UI, search, and SEO optimisation for maximum accessibility.",
-    url: "https://lawcheck-frontend.onrender.com/",
-    featured: true,
-    num: "01",
-    img: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800", // Placeholder for visual effect
+    desc: "A Flask-based web application designed to bridge the gap between clients and verified legal professionals in India. Developed as a final year BCA capstone project.",
+    tags: ["Python", "Flask", "SQLite", "Tailwind CSS"],
+    img: "/law_check.png",
+    link: "https://github.com/vansh-1101/Law-Check-BCA-Porject",
+    featured: false
   },
   {
-    title: "VMAX Tailor",
-    year: "2024",
-    type: "Business Website",
-    tags: ["HTML", "CSS", "JavaScript"],
-    desc: "Responsive website for a men's tailoring shop featuring service listings, an image gallery, and contact functionality to boost customer engagement and online visibility.",
-    url: "https://vmax-mens-clothing.netlify.app",
-    featured: false,
-    num: "02",
-  },
-  {
-    title: "Portfolio v1",
-    year: "2024",
-    type: "Personal Site",
-    tags: ["HTML", "CSS", "JavaScript"],
-    desc: "Personal portfolio site showcasing academic projects, skills, and achievements — deployed on GitHub Pages.",
-    url: "https://vansh-1101.github.io/",
-    featured: false,
-    num: "03",
-  },
-  {
-    title: "Sliding Puzzle",
-    year: "2024",
-    type: "Mini Game",
-    tags: ["JavaScript", "HTML", "CSS"],
-    desc: "Classic 3×3 sliding tile puzzle game built as an academic mini-project, featuring smooth tile animations and move counter.",
-    url: "https://vansh-1101.github.io/Sliding_Puzzle_Game/",
-    featured: false,
-    num: "04",
-  },
+    title: "3D Hand Gesture",
+    year: "2026",
+    desc: "An advanced interactive 3D particle visualization system leveraging AI-powered hand tracking for real-time gesture-based control.",
+    tags: ["AI", "Hand Tracking", "3D Particles", "JavaScript"],
+    img: "/gesture_simulation.png",
+    link: "https://vansh-1101.github.io/3d-Hand-Gesture-Simulation/",
+    featured: false
+  }
 ];
 
 const TIMELINE = [
