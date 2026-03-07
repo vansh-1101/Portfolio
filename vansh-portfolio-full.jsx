@@ -77,9 +77,11 @@ const GLOBAL_CSS = `
   }
   .mobile-auto-tilt {
     animation: autoTilt 5s ease-in-out infinite;
+    will-change: transform;
   }
   .float-avatar {
     animation: float 6s ease-in-out infinite;
+    will-change: transform;
   }
   @keyframes dotPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.5)} 50%{box-shadow:0 0 0 8px rgba(255,255,255,0)} }
   @keyframes dotPulseBlack { 0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0.5)} 50%{box-shadow:0 0 0 8px rgba(0,0,0,0)} }
@@ -105,7 +107,12 @@ const GLOBAL_CSS = `
   .hero-text-layer { transform: translateZ(90px); }
 
   /* Infinite Scroll Strip */
-  .scroll-track { animation: slideL 22s linear infinite; }
+  .scroll-track { 
+    animation: slideL 22s linear infinite; 
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
   
   /* Project Card */
   .project-card { 
@@ -256,11 +263,11 @@ function useReveal() {
     const els = document.querySelectorAll(".reveal");
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); } }),
-      { threshold: 0.12 }
+      { threshold: 0.05 }
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  });
+  }, []);
 }
 
 function useSkillBars() {
@@ -268,11 +275,11 @@ function useSkillBars() {
     const bars = document.querySelectorAll(".skill-bar-fill");
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("animated"); }),
-      { threshold: 0.3 }
+      { threshold: 0.15 }
     );
     bars.forEach((b) => obs.observe(b));
     return () => obs.disconnect();
-  });
+  }, []);
 }
 
 function useBreakpoint() {
