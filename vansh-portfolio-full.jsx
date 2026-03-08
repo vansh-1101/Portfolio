@@ -26,25 +26,31 @@ const GLOBAL_CSS = `
   /* Custom Cursor */
   @media (hover: hover) and (pointer: fine) {
   .cursor-dot {
-    width: 6px; height: 6px; background: currentColor;
+    width: 6px; height: 6px; background: #fff;
     border-radius: 50%; position: fixed; pointer-events: none;
-    z-index: 9999; transform: translate(-50%,-50%);
-    transition: opacity 0.2s ease, width 0.2s, height 0.2s;
+    z-index: 9999; transform: translate(-50%,-50%) scale(1);
+    transition: opacity 0.3s ease, transform 0.3s ease, width 0.3s, height 0.3s;
     mix-blend-mode: difference;
   }
+  .cursor-dot.hovering, .cursor-dot.view {
+    opacity: 0; transform: translate(-50%, -50%) scale(0.1);
+  }
   .cursor-ring {
-    width: 32px; height: 32px; border: 1.5px solid currentColor;
+    width: 36px; height: 36px; border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 50%; position: fixed; pointer-events: none;
     z-index: 9998; transform: translate(-50%,-50%);
-    transition: width 0.3s ease, height 0.3s ease, border-width 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-width 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.15em; color: transparent;
-    opacity: 0.8; mix-blend-mode: difference;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em; color: transparent;
+    mix-blend-mode: difference;
   }
-  .cursor-ring.hovering { width: 50px; height: 50px; border-width: 2px; }
+  .cursor-ring.hovering { 
+    width: 48px; height: 48px; 
+    border-width: 0; background: #fff; 
+  }
   .cursor-ring.view {
-    width: 76px; height: 76px; background: #000; border-color: #000; color: #fff;
-    mix-blend-mode: normal; border-width: 0;
+    width: 80px; height: 80px; background: #fff; border-color: transparent; color: #000;
+    border-width: 0;
   }
   }
 
@@ -194,7 +200,7 @@ const PROJECTS = [
     desc: "A comprehensive digital gateway for students aspiring to study abroad. Provides essential resources, tools, and professional consultation services to simplify international education.",
     tags: ["React", "TypeScript", "Tailwind CSS", "Consultation"],
     img: "/maruti_overseas.png",
-    link: "https://marutioverseasconsultancy.netlify.app/",
+    url: "https://marutioverseasconsultancy.netlify.app/",
     featured: true
   },
   {
@@ -203,7 +209,7 @@ const PROJECTS = [
     desc: "A full-stack Customer Relationship Management (CRM) application tailored for financial hubs. Built with Supabase integration for seamless client data and portfolio management.",
     tags: ["React", "Supabase", "CRM", "Finance"],
     img: "/dhimahi_crm.png",
-    link: "https://dhimahi-crm.netlify.app/",
+    url: "https://dhimahi-crm.netlify.app/dashboard",
     featured: false
   },
   {
@@ -212,7 +218,7 @@ const PROJECTS = [
     desc: "A premium tailor shop website showcasing bespoke men's tailoring services. Features a modern service display and interactive map integration.",
     tags: ["HTML", "Tailwind CSS", "JavaScript", "E-commerce"],
     img: "/vmax_clothing.png",
-    link: "https://vmax-mens-clothing.netlify.app/",
+    url: "https://vmax-mens-clothing.netlify.app/",
     featured: false
   },
   {
@@ -221,7 +227,7 @@ const PROJECTS = [
     desc: "A Flask-based web application designed to bridge the gap between clients and verified legal professionals in India. Developed as a final year BCA capstone project.",
     tags: ["Python", "Flask", "SQLite", "Tailwind CSS"],
     img: "/law_check.png",
-    link: "https://github.com/vansh-1101/Law-Check-BCA-Porject",
+    url: "https://github.com/vansh-1101/Law-Check-BCA-Porject",
     featured: false
   },
   {
@@ -230,7 +236,7 @@ const PROJECTS = [
     desc: "An advanced interactive 3D particle visualization system leveraging AI-powered hand tracking for real-time gesture-based control.",
     tags: ["AI", "Hand Tracking", "3D Particles", "JavaScript"],
     img: "/gesture_simulation.png",
-    link: "https://vansh-1101.github.io/3d-Hand-Gesture-Simulation/",
+    url: "https://vansh-1101.github.io/3d-Hand-Gesture-Simulation/",
     featured: false
   }
 ];
@@ -435,8 +441,8 @@ export default function VanshPortfolio() {
     const lerp = () => {
       if (ringRef.current) {
         const cur = { x: parseFloat(ringRef.current.style.left) || 0, y: parseFloat(ringRef.current.style.top) || 0 };
-        const nx = cur.x + (ringPos.current.x - cur.x) * 0.15;
-        const ny = cur.y + (ringPos.current.y - cur.y) * 0.15;
+        const nx = cur.x + (ringPos.current.x - cur.x) * 0.12;
+        const ny = cur.y + (ringPos.current.y - cur.y) * 0.12;
         ringRef.current.style.left = nx + "px";
         ringRef.current.style.top = ny + "px";
       }
@@ -517,7 +523,7 @@ export default function VanshPortfolio() {
     <div className={`app-container ${themeClass}`}>
 
       {/* Custom cursor elements */}
-      <div ref={dotRef} className="cursor-dot" />
+      <div ref={dotRef} className={`cursor-dot ${cursorMode}`} />
       <div ref={ringRef} className={`cursor-ring ${cursorMode}`}>
         {cursorMode === "view" ? "VIEW" : ""}
       </div>
@@ -852,8 +858,8 @@ export default function VanshPortfolio() {
         <div className="reveal reveal-delay-2" style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : (isTablet ? "1fr 1fr" : "repeat(4, auto)"), justifyContent: "center", gap: 16, marginBottom: 80, width: "100%", maxWidth: 1000, margin: "0 auto 80px" }}>
           {[
             { label: "EMAIL", value: "darjivansh1101@gmail.com", href: "mailto:darjivansh1101@gmail.com" },
-            { label: "GITHUB", value: "vansh-1101", href: "https://vansh-1101.github.io/" },
-            { label: "LINKEDIN", value: "connect", href: "#" },
+            { label: "GITHUB", value: "vansh-1101", href: "https://github.com/vansh-1101/" },
+            { label: "LINKEDIN", value: "connect", href: "https://www.linkedin.com/in/vansh-darji-37343b2a4/" },
             { label: "LOCATION", value: "Ahmedabad, IN", href: "#" },
           ].map(c => (
             <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer"
